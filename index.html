@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Fitness — You're Not Here to Be Average</title>
+<meta name="description" content="Elite personal training template. Vertical split reveal with Zeigarnik effect, decoy pricing, bandwagon, and hyperbolic discounting.">
+<!--
+  RADICAL TEMPLATE: Apex Fitness (Mixed Mode — Vertical Split)
+  Behavioural Science: Zeigarnik Effect, Decoy Effect, Bandwagon, Hyperbolic Discounting,
+  Commitment & Consistency, Loss Aversion, Social Proof, Scarcity
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #1a1a1a; --charcoal: #2a2a2a; --neon: #c4f135; --lime: #a8e010;
+  --off-white: #f5f5f0; --steel: #5a5a5a; --red: #ff3b3b; --white: #fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--off-white);line-height:1.6;}
+
+/* === VERTICAL SPLIT (top dark slides up, bottom light slides down) === */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--dark);}
+.hero::before,.hero::after{content:'';position:absolute;left:0;width:100%;height:50%;z-index:10;transition:transform 1.4s cubic-bezier(.76,0,.24,1);}
+.hero::before{top:0;transform-origin:top;background:var(--dark);}
+.hero::after{bottom:0;transform-origin:bottom;background:var(--off-white);}
+.hero.revealed::before{transform:translateY(-100%);}
+.hero.revealed::after{transform:translateY(100%);}
+.hero-content{position:relative;z-index:5;max-width:650px;padding:24px;opacity:0;transform:translateY(30px);transition:opacity .8s ease 1.2s,transform .8s ease 1.2s;}
+.hero.revealed .hero-content{opacity:1;transform:translateY(0);}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.1;margin-bottom:12px;text-transform:uppercase;}
+.hero h1 span{color:var(--neon);}
+.hero p{font-size:16px;color:var(--steel);margin-bottom:32px;}
+.btn-neon{display:inline-block;background:var(--neon);color:var(--dark);padding:16px 40px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;transition:transform .2s,box-shadow .2s;}
+.btn-neon:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(196,241,53,.35);}
+
+.section{padding:80px 24px;max-width:1000px;margin:0 auto;}
+.section h2{font-family:'Space Grotesk',sans-serif;font-size:28px;text-align:center;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+.section .subtitle{text-align:center;color:var(--steel);font-size:14px;margin-bottom:48px;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* === ZEIGARNIK PROGRESS BAR === */
+.progress-section{text-align:center;padding:60px 24px;background:var(--charcoal);}
+.progress-bar{display:flex;justify-content:center;gap:0;max-width:700px;margin:32px auto 0;}
+.prog-step{flex:1;position:relative;text-align:center;padding:16px 8px;}
+.prog-step::before{content:'';position:absolute;top:24px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);}
+.prog-step:first-child::before{left:50%;}
+.prog-step:last-child::before{right:50%;}
+.prog-dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:12px;font-weight:700;position:relative;z-index:2;background:var(--charcoal);}
+.prog-step.done .prog-dot{background:var(--neon);border-color:var(--neon);color:var(--dark);}
+.prog-step.done::before{background:var(--neon);}
+.prog-label{font-size:11px;color:var(--steel);font-weight:500;}
+.prog-step.done .prog-label{color:var(--neon);}
+.progress-nudge{margin-top:20px;font-size:14px;color:var(--neon);font-weight:600;}
+
+/* === DECOY PRICING === */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.price-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:32px;text-align:center;transition:transform .3s,box-shadow .3s;}
+.price-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,.3);}
+.price-card.best{border-color:var(--neon);border-width:2px;position:relative;}
+.price-card.best::before{content:'BEST VALUE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--neon);color:var(--dark);padding:4px 16px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1px;}
+.price-card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;margin-bottom:4px;text-transform:uppercase;}
+.price-card .price{font-size:42px;font-weight:700;color:var(--neon);margin:12px 0 4px;}
+.price-card .price small{font-size:16px;color:var(--steel);font-weight:400;}
+.price-card .per-session{font-size:13px;color:var(--steel);margin-bottom:16px;}
+.price-card ul{list-style:none;text-align:left;margin-bottom:20px;}
+.price-card ul li{padding:6px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);}
+.price-card ul li::before{content:'\2713 ';color:var(--neon);font-weight:700;}
+
+/* === BANDWAGON === */
+.marquee{background:var(--charcoal);border-top:1px solid rgba(196,241,53,.1);border-bottom:1px solid rgba(196,241,53,.1);padding:16px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:scroll-left 20s linear infinite;}
+.marquee-inner span{font-size:13px;color:var(--neon);opacity:.5;margin:0 32px;font-weight:500;}
+
+/* === HYPERBOLIC DISCOUNT === */
+.discount-box{background:linear-gradient(135deg,var(--charcoal),var(--dark));border:2px solid var(--neon);border-radius:12px;padding:40px;text-align:center;max-width:600px;margin:0 auto;position:relative;overflow:hidden;}
+.discount-box h3{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px;text-transform:uppercase;}
+.discount-box .value{font-size:14px;color:var(--neon);margin-bottom:16px;font-weight:600;}
+.discount-box p{font-size:14px;color:var(--steel);margin-bottom:24px;}
+.timer-display{display:flex;justify-content:center;gap:12px;margin-bottom:24px;}
+.timer-unit{background:var(--dark);border:1px solid rgba(196,241,53,.2);border-radius:8px;padding:12px 16px;text-align:center;min-width:60px;}
+.timer-num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--neon);}
+.timer-label{font-size:10px;color:var(--steel);text-transform:uppercase;letter-spacing:1px;}
+
+/* === STATS GRID === */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:24px;text-align:center;}
+.stat-card .num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--neon);}
+.stat-card .label{font-size:12px;color:var(--steel);margin-top:4px;}
+
+/* === CTA === */
+.cta-section{text-align:center;padding:100px 24px;background:var(--dark);position:relative;}
+.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,4vw,36px);text-transform:uppercase;margin-bottom:8px;}
+.cta-section h2 span{color:var(--neon);}
+.cta-section p{color:var(--steel);margin-bottom:32px;font-size:15px;}
+
+footer{text-align:center;padding:24px;font-size:12px;color:var(--steel);opacity:.5;}
+
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+@media(max-width:768px){
+  .price-grid,.stat-grid{grid-template-columns:1fr;}
+  .progress-bar{flex-wrap:wrap;}
+  .timer-display{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO: Vertical split -->
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <h1>You're Not Here<br>to Be <span>Average</span></h1>
+    <p>Elite personal training for people who refuse to plateau. Science-backed. Results-proven. No shortcuts.</p>
+    <a href="#pricing" class="btn-neon">Start Your Transformation</a>
+  </div>
+</div>
+
+<!-- ZEIGARNIK PROGRESS BAR -->
+<div class="progress-section">
+  <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:1px;">Your Transformation Journey</h2>
+  <div class="progress-bar reveal">
+    <div class="prog-step done"><div class="prog-dot">&check;</div><div class="prog-label">Assessment</div></div>
+    <div class="prog-step"><div class="prog-dot">2</div><div class="prog-label">Programme Design</div></div>
+    <div class="prog-step"><div class="prog-dot">3</div><div class="prog-label">Month 1</div></div>
+    <div class="prog-step"><div class="prog-dot">4</div><div class="prog-label">Month 3</div></div>
+    <div class="prog-step"><div class="prog-dot">5</div><div class="prog-label">New You</div></div>
+  </div>
+  <div class="progress-nudge reveal">You're 1 step in. Don't stop now.</div>
+</div>
+
+<!-- BANDWAGON MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>47 people joined this month</span><span>300+ active members</span><span>94% programme adherence</span><span>89% client retention</span><span>35% average strength gain</span>
+    <span>47 people joined this month</span><span>300+ active members</span><span>94% programme adherence</span><span>89% client retention</span><span>35% average strength gain</span>
+    <span>47 people joined this month</span><span>300+ active members</span><span>94% programme adherence</span><span>89% client retention</span><span>35% average strength gain</span>
+  </div>
+</div>
+
+<!-- DECOY PRICING -->
+<div class="section" id="pricing">
+  <h2 class="reveal">Choose Your Programme</h2>
+  <p class="subtitle reveal">Three paths. One destination. Which one matches your commitment?</p>
+  <div class="price-grid">
+    <div class="price-card reveal">
+      <h3>Single Session</h3>
+      <div class="price">$120</div>
+      <div class="per-session">per session</div>
+      <ul>
+        <li>60-minute PT session</li>
+        <li>Form correction</li>
+        <li>Session notes</li>
+        <li>Pay as you go</li>
+      </ul>
+      <a href="#" class="btn-neon" style="padding:10px 28px;font-size:12px;">Book a Session</a>
+    </div>
+    <div class="price-card reveal">
+      <h3>12-Session Block</h3>
+      <div class="price">$1,140 <small>($95/session)</small></div>
+      <div class="per-session">Save 20%</div>
+      <ul>
+        <li>12 x 60-minute sessions</li>
+        <li>Custom programme</li>
+        <li>Nutrition guidance</li>
+        <li>Monthly body composition</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <a href="#" class="btn-neon" style="padding:10px 28px;font-size:12px;">Get Started</a>
+    </div>
+    <div class="price-card best reveal">
+      <h3>Unlimited Monthly</h3>
+      <div class="price">$450<small>/month</small></div>
+      <div class="per-session">~$37.50/session for 12 sessions</div>
+      <ul>
+        <li>Unlimited PT sessions</li>
+        <li>Bespoke periodisation</li>
+        <li>Weekly nutrition reviews</li>
+        <li>Body composition tracking</li>
+        <li>Priority scheduling</li>
+        <li>Recovery programming</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="#" class="btn-neon" style="padding:10px 28px;font-size:12px;">Join Unlimited</a>
+    </div>
+  </div>
+</div>
+
+<!-- HYPERBOLIC DISCOUNTING: Instant reward -->
+<div class="section">
+  <div class="discount-box reveal">
+    <h3>Book Today, Get Your Assessment Free</h3>
+    <div class="value">$150 value — yours at $0</div>
+    <div class="timer-display">
+      <div class="timer-unit"><div class="timer-num">02</div><div class="timer-label">Days</div></div>
+      <div class="timer-unit"><div class="timer-num">14</div><div class="timer-label">Hours</div></div>
+      <div class="timer-unit"><div class="timer-num">37</div><div class="timer-label">Mins</div></div>
+    </div>
+    <p>Full movement screen, body composition analysis, and goal-setting session. Usually $150. Free if you book before the timer runs out.</p>
+    <a href="#" class="btn-neon">Claim Free Assessment</a>
+  </div>
+</div>
+
+<!-- RESULTS STATS -->
+<div class="section">
+  <h2 class="reveal">The Numbers Don't Lie</h2>
+  <p class="subtitle reveal">Average results across our client base.</p>
+  <div class="stat-grid">
+    <div class="stat-card reveal"><div class="num">8%</div><div class="label">Body fat lost</div></div>
+    <div class="stat-card reveal"><div class="num">35%</div><div class="label">Strength gain</div></div>
+    <div class="stat-card reveal"><div class="num">94%</div><div class="label">Programme adherence</div></div>
+    <div class="stat-card reveal"><div class="num">89%</div><div class="label">Client retention</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="reveal">Your future self will <span>thank you</span>.<br>Or blame you.</h2>
+  <p class="reveal">The only workout you regret is the one you didn't do.</p>
+  <a href="#" class="btn-neon reveal">Start Today</a>
+</div>
+
+<footer>
+  <p>&copy; 2026 Apex Fitness. An InclusiFund Studio template.</p>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('hero').classList.add('revealed'), 300);
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${entry.target.dataset.delay || 0}s`;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 0.1;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
